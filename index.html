@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b4a">
+<title>مدیریت ساختمان | نسخه آفلاین</title>
+<style>
+:root{--navy:#123b4a;--teal:#167d82;--mint:#e8f5f2;--bg:#f3f6f8;--card:#fff;--ink:#20313a;--muted:#71818a;--line:#e3eaed;--red:#c34b54;--orange:#c9872e;--green:#23845d;--shadow:0 8px 28px #183b4a0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--teal);color:white}button:hover{filter:brightness(.96)}button.secondary{background:#edf3f5;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}button.small{padding:6px 9px;font-size:12px}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:22px 14px;flex-shrink:0}.brand{font-size:18px;font-weight:bold;padding:5px 10px 22px}.brand small{display:block;color:#b8d4d7;font-size:11px;font-weight:normal;margin-top:7px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#d8e8e9;text-align:right;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#ffffff1b;color:white}.main{flex:1;min-width:0;padding:24px;max-width:1600px;margin:auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.topbar h1{font-size:22px;margin:0}.muted{color:var(--muted)}.mobile-menu{display:none}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:24px;font-weight:bold;margin:10px 0 4px}.stat-note{font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}.section-head h2{font-size:16px;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 13px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f7fafb;color:#647780;font-size:12px;font-weight:bold}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:30px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;background:#edf4f5;color:#45616b}.pill.red{background:#fff0f0;color:var(--red)}.pill.green{background:#eaf7f0;color:var(--green)}.pill.orange{background:#fff5e7;color:var(--orange)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#536771}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #d9e3e7;border-radius:9px;padding:10px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #167d8215}.field textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#102a35a6;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modal-box{background:white;border-radius:16px;width:min(650px,100%);max-height:90vh;overflow:auto;padding:20px}.modal-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-title h3{margin:0}.close{background:#edf3f5;color:#345}.notice{padding:12px;border-radius:10px;background:#eef7f6;color:#27615f;font-size:12px;line-height:1.8}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:#edf3f5;color:#38535d}.tabs button.active{background:var(--teal);color:white}.search{max-width:280px}.hidden{display:none!important}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.calendar{position:absolute;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:10px;z-index:20;width:280px}.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal-grid button{padding:8px 0;background:white;color:var(--ink)}.cal-grid button:hover,.cal-grid button.today{background:var(--mint);color:var(--teal)}.cal-grid .dow{font-size:10px;color:var(--muted);text-align:center;padding:5px}.date-wrap{position:relative}.date-input{direction:rtl}.footer{margin-top:28px;color:var(--muted);font-size:11px;text-align:center;line-height:1.8}.chartbar{height:9px;background:#edf2f4;border-radius:9px;overflow:hidden}.chartbar span{display:block;height:100%;background:var(--teal);border-radius:9px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick button{background:#f0f7f6;color:#17666a;text-align:right;padding:14px}.reminder{border-right:3px solid var(--orange);padding:9px 12px;background:#fff9ef;border-radius:8px;margin:8px 0;font-size:12px}
+@media(max-width:950px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,1fr)}.main{padding:18px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:10px;display:none}.sidebar.open{display:block}.brand{padding:8px}.nav{grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:9px}.main{padding:14px}.mobile-menu{display:inline-block}.topbar h1{font-size:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.stat-value{font-size:19px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.quick{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none;width:100%}}
+@media print{.sidebar,.topbar,.toolbar,.actions,.no-print{display:none!important}.main{padding:0}.card,.table-wrap{box-shadow:none;border:1px solid #ddd}body{background:white}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مدیریت ساختمان">
+<meta name="theme-color" content="#123b4a">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">🏢 مدیریت ساختمان<small>نسخه آفلاین و مستقل</small></div>
+ <nav class="nav" id="nav">
+  <button data-page="dashboard" class="active">▦ داشبورد</button>
+  <button data-page="units">▤ واحدها و ساکنین</button>
+  <button data-page="charges">◷ شارژ ماهانه</button>
+  <button data-page="payments">✓ پرداخت‌ها و بدهی‌ها</button>
+  <button data-page="expenses">↗ هزینه‌ها</button>
+  <button data-page="bills">▧ قبوض</button>
+  <button data-page="allocations">⇄ تقسیم هزینه</button>
+  <button data-page="reminders">♧ یادآوری‌ها</button>
+  <button data-page="reports">▥ گزارش مالی</button>
+  <button data-page="backup">⤓ پشتیبان‌گیری</button>
+  <button data-page="settings">⚙ تنظیمات</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="row"><button class="mobile-menu secondary" id="menuBtn">☰</button><div><h1 id="pageTitle">داشبورد ساختمان</h1><div class="muted" id="todayText" style="font-size:11px;margin-top:6px"></div></div></div><div class="row"><span class="pill green">● ذخیره خودکار فعال</span></div></header>
+ <div id="content"></div>
+ <div class="footer">اطلاعات فقط در حافظه همین مرورگر ذخیره می‌شود. برای جلوگیری از ازدست‌رفتن اطلاعات، مرتب فایل پشتیبان JSON بگیرید.<br>نسخه ۱.۰ · قابل توسعه · بدون وابستگی به اینترنت</div>
+</main>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-title"><h3 id="modalTitle">افزودن</h3><button class="close" id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+'use strict';
+/* =========================================================
+   Building Manager Offline
+   Architecture: Jalali date utilities, local database,
+   reusable CRUD renderer, page modules and backup/restore.
+   Keep this file self-contained for offline operation.
+   ========================================================= */
+const DB_KEY='sakhteman_manager_v1';
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const DOW=['ش','ی','د','س','چ','پ','ج'];
+const blankDB=()=>({version:1,building:{name:'ساختمان من',chargeDefault:0},units:[],charges:[],payments:[],expenses:[],bills:[],allocations:[],reminders:[]});
+let db=loadDB(),page='dashboard',editing=null,calState=null;
+function loadDB(){try{let x=JSON.parse(localStorage.getItem(DB_KEY));return x&&x.version?{...blankDB(),...x}:blankDB()}catch(e){return blankDB()}}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
+function uid(){return 'id_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return (Number(n)||0).toLocaleString('fa-IR')+' تومان'}
+function num(n){return Number(String(n??'').replace(/[,\u0660-\u0669\u06f0-\u06f9]/g,c=>{let a='۰۱۲۳۴۵۶۷۸۹';let b='٠١٢٣٤٥٦٧٨٩';return a.includes(c)?a.indexOf(c):b.includes(c)?b.indexOf(c):c}))||0}
+function faNum(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function div(a,b){return Math.floor(a/b)}
+function mod(a,b){return a-div(a,b)*b}
+function jalaliToJdn(jy,jm,jd){let r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1}
+function jalCal(jy){let breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178],gy=jy+621,leapJ=-14,jp=breaks[0],jump,leap, n,i;
+ if(jy<jp||jy>=breaks[breaks.length-1])throw new Error('سال خارج از محدوده');
+ for(i=1;i<breaks.length;i++){let jm=breaks[i];jump=jm-jp;if(jy<jm)break;leapJ+=div(jump,33)*8+div(mod(jump,33),4);jp=jm}
+ n=jy-jp;leapJ+=div(n,33)*8+div(mod(n,33)+3,4);if(mod(jump,33)===4&&jump-n===4)leapJ++;
+ let leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150, march=20+leapJ-leapG;
+ if(jump-n<6)n=n-jump+div(jump+4,33)*33;
+ leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;
+ return {leap,gy,march};
+}
+function g2d(gy,gm,gd){let d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;d-=div(div(gy+100100+div(gm-8,6),100)*3,4)-752;return d}
+function d2g(jdn){let j=4*jdn+139361631;j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;let i=div(mod(j,1461),4)*5+308;let gd=div(mod(i,153),5)+1,gm=mod(div(i,153),12)+1,gy=div(j,1461)-100100+div(8-gm,6);return {gy,gm,gd}}
+function jdnToJalali(jdn){let g=d2g(jdn),jy=g.gy-621,r=jalCal(jy),jdn1f=g2d(g.gy,3,r.march),k=jdn-jdn1f;let jm,jd;if(k>=0){if(k<=185){jm=1+div(k,31);jd=mod(k,31)+1;return {jy,jm,jd}}k-=186}else{jy--;k+=179;if(r.leap===1)k++}jm=7+div(k,30);jd=mod(k,30)+1;return {jy,jm,jd}}
+function todayJ(){let d=new Date();return jdnToJalali(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()))}
+function jdate(j=todayJ()){return `${faNum(j.jd)} ${MONTHS[j.jm-1]} ماه ${faNum(j.jy)}`}
+function dateISO(j){return `${j.jy}/${String(j.jm).padStart(2,'0')}/${String(j.jd).padStart(2,'0')}`}
+function parseJ(s){let m=String(s||'').match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);return m?{jy:+m[1],jm:+m[2],jd:+m[3]}:todayJ()}
+function jMonthDays(y,m){if(m<=6)return 31;if(m<=11)return 30;return jalCal(y).leap===0?30:29}
+function jToGregorian(j){let g=d2g(jalaliToJdn(j.jy,j.jm,j.jd));return new Date(g.gy,g.gm-1,g.gd)}
+function addJDays(j,n){return jdnToJalali(jalaliToJdn(j.jy,j.jm,j.jd)+n)}
+function currentJISO(){return dateISO(todayJ())}
+function dateField(label,name,value=currentJISO(),required=true){return `<div class="field"><label>${label}</label><div class="date-wrap"><input class="date-input" name="${name}" value="${esc(value)}" placeholder="۱۴۰۶/۰۵/۰۵" readonly ${required?'required':''} onclick="openCalendar(this)"></div></div>`}
+function openCalendar(input){let old=document.getElementById('calendarPopup');if(old)old.remove();let j=parseJ(input.value),state={y:j.jy,m:j.jm,input};calState=state;renderCalendar()}
+function renderCalendar(){if(!calState)return;let {y,m,input}=calState,first=jalaliToJdn(y,m,1),dow=mod(first+1,7),days=jMonthDays(y,m),html=`<div class="calendar" id="calendarPopup"><div class="cal-head"><button class="small secondary" onclick="calMove(-1)">‹</button><b>${MONTHS[m-1]} ${faNum(y)}</b><button class="small secondary" onclick="calMove(1)">›</button></div><div class="cal-grid">${DOW.map(x=>`<div class="dow">${x}</div>`).join('')}`;
+ for(let i=0;i<dow;i++)html+='<span></span>';for(let d=1;d<=days;d++)html+=`<button type="button" onclick="pickDate(${y},${m},${d})">${faNum(d)}</button>`;html+='</div></div>';
+ input.parentElement.insertAdjacentHTML('beforeend',html)}
+function calMove(n){let m=calState.m+n,y=calState.y;if(m<1){m=12;y--}if(m>12){m=1;y++}calState.y=y;calState.m=m;renderCalendar()}
+function pickDate(y,m,d){calState.input.value=`${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`;document.getElementById('calendarPopup')?.remove();calState=null}
+document.addEventListener('click',e=>{if(!e.target.closest('.date-wrap')&&!e.target.closest('.calendar')){document.getElementById('calendarPopup')?.remove();calState=null}});
+function unitName(id){let u=db.units.find(x=>x.id===id);return u?`واحد ${u.no}`:'—'}
+function residentSummary(u){return [u.owner,u.resident].filter(Boolean).join(' / ')}
+function sum(arr,key){return arr.reduce((a,x)=>a+(Number(x[key])||0),0)}
+function balanceForUnit(id){let due=sum(db.charges.filter(x=>x.unitId===id),'amount')+sum(db.allocations.filter(x=>x.unitId===id),'amount');let paid=sum(db.payments.filter(x=>x.unitId===id),'amount');return due-paid}
+function allDue(){return db.units.reduce((a,u)=>a+Math.max(0,balanceForUnit(u.id)),0)}
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show');editing=null}
+document.getElementById('modalClose').onclick=closeModal;document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function field(label,name,value='',type='text',required=false,extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${extra}></div>`}
+function selectField(label,name,options,value=''){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o.value)}" ${o.value===value?'selected':''}>${esc(o.label)}</option>`).join('')}</select></div>`}
+function unitOptions(){return db.units.map(u=>({value:u.id,label:`واحد ${u.no} — ${residentSummary(u)||'بدون نام'}`}))}
+function formShell(fields,submitLabel='ذخیره'){return `<form id="dataForm">${fields}<div class="actions"><button type="submit">${submitLabel}</button><button type="button" class="secondary" onclick="closeModal()">انصراف</button></div></form>`}
+function readForm(){return Object.fromEntries(new FormData(document.getElementById('dataForm')).entries())}
+function showPage(p){page=p;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('sidebar').classList.remove('open');render()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function render(){let titles={dashboard:'داشبورد ساختمان',units:'مدیریت واحدها و ساکنین',charges:'شارژ ماهانه',payments:'پرداخت‌ها و بدهی‌ها',expenses:'هزینه‌های ساختمان',bills:'قبوض آب، برق و گاز',allocations:'تقسیم هزینه‌ها',reminders:'یادآوری‌ها',reports:'گزارش مالی',backup:'پشتیبان‌گیری و بازیابی',settings:'تنظیمات'};document.getElementById('pageTitle').textContent=titles[page];document.getElementById('todayText').textContent='امروز: '+jdate();let f={dashboard:dashboardPage,units:unitsPage,charges:chargesPage,payments:paymentsPage,expenses:expensesPage,bills:billsPage,allocations:allocationsPage,reminders:remindersPage,reports:reportsPage,backup:backupPage,settings:settingsPage};document.getElementById('content').innerHTML=f[page]();bindSearch()}
+function dashboardPage(){let income=sum(db.payments,'amount'),cost=sum(db.expenses,'amount')+sum(db.bills,'amount'),due=allDue();return `<div class="grid">
+ <div class="card"><div class="stat-label">تعداد واحدها</div><div class="stat-value">${faNum(db.units.length)}</div><div class="stat-note">واحد ثبت‌شده</div></div>
+ <div class="card"><div class="stat-label">مجموع دریافتی</div><div class="stat-value" style="font-size:19px">${money(income)}</div><div class="stat-note">تمام پرداخت‌های ثبت‌شده</div></div>
+ <div class="card"><div class="stat-label">بدهی واحدها</div><div class="stat-value" style="font-size:19px;color:var(--red)">${money(due)}</div><div class="stat-note">شارژ و سهم هزینه منهای پرداخت</div></div>
+ <div class="card"><div class="stat-label">هزینه‌های ثبت‌شده</div><div class="stat-value" style="font-size:19px">${money(cost)}</div><div class="stat-note">هزینه‌ها و قبوض</div></div></div>
+ <div class="section-head"><h2>دسترسی سریع</h2></div><div class="quick"><button onclick="addRecord('charges')">＋ ثبت شارژ ماهانه</button><button onclick="addRecord('payments')">＋ ثبت پرداخت</button><button onclick="addRecord('expenses')">＋ ثبت هزینه</button><button onclick="addRecord('bills')">＋ ثبت قبض</button><button onclick="addRecord('units')">＋ افزودن واحد</button><button onclick="showPage('reports')">▥ مشاهده گزارش مالی</button></div>
+ <div class="section-head"><h2>وضعیت بدهی واحدها</h2><span class="muted">مبالغ به تومان</span></div>${db.units.length?`<div class="table-wrap"><table><thead><tr><th>واحد</th><th>ساکن</th><th>بدهی / بستانکاری</th></tr></thead><tbody>${db.units.map(u=>{let b=balanceForUnit(u.id);return `<tr><td>واحد ${esc(u.no)}</td><td>${esc(residentSummary(u)||'—')}</td><td><span class="pill ${b>0?'red':'green'}">${b>0?money(b):b<0?'بستانکاری '+money(-b):'تسویه'}</span></td></tr>`}).join('')}</tbody></table></div>`:'<div class="card empty">هنوز واحدی ثبت نشده است.</div>'}
+ <div class="section-head"><h2>آخرین فعالیت‌ها</h2></div>${activityTable()}</div>`}
+function activityTable(){let a=[...db.payments.map(x=>({...x,_type:'پرداخت',_name:unitName(x.unitId)})),...db.expenses.map(x=>({...x,_type:'هزینه',_name:x.title})),...db.bills.map(x=>({...x,_type:'قبض',_name:x.kind}))].sort((x,y)=>y.createdAt-x.createdAt).slice(0,6);return a.length?`<div class="table-wrap"><table><thead><tr><th>نوع</th><th>شرح</th><th>مبلغ</th><th>تاریخ</th></tr></thead><tbody>${a.map(x=>`<tr><td>${x._type}</td><td>${esc(x._name)}</td><td>${money(x.amount)}</td><td>${jdate(parseJ(x.date))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="card empty">فعالیتی ثبت نشده است.</div>'}
+const configs={
+ units:{title:'واحد',arr:'units',fields:x=>field('شماره واحد','no',x.no||'','text',true)+field('نام مالک','owner',x.owner||'')+field('نام ساکن','resident',x.resident||'')+field('تعداد ساکنین','people',x.people??1,'number')+field('شماره تماس','phone',x.phone||'','tel')+`<div class="field full"><label>توضیحات</label><textarea name="note">${esc(x.note||'')}</textarea></div>`,map:f=>({...f,people:num(f.people)||1})},
+ charges:{title:'شارژ',arr:'charges',fields:x=>selectField('واحد','unitId',unitOptions(),x.unitId||'')+field('عنوان / ماه شارژ','title',x.title||'شارژ ماهانه','text',true)+field('مبلغ (تومان)','amount',x.amount||'','number',true)+dateField('تاریخ سررسید','date',x.date||currentJISO()),map:f=>({...f,amount:num(f.amount)})},
+ payments:{title:'پرداخت',arr:'payments',fields:x=>selectField('واحد','unitId',unitOptions(),x.unitId||'')+field('مبلغ (تومان)','amount',x.amount||'','number',true)+selectField('روش پرداخت','method',[{value:'کارت به کارت',label:'کارت به کارت'},{value:'نقدی',label:'نقدی'},{value:'انتقال بانکی',label:'انتقال بانکی'},{value:'سایر',label:'سایر'}],x.method||'کارت به کارت')+dateField('تاریخ پرداخت','date',x.date||currentJISO())+`<div class="field full"><label>شرح</label><input name="note" value="${esc(x.note||'')}"></div>`,map:f=>({...f,amount:num(f.amount)})},
+ expenses:{title:'هزینه',arr:'expenses',fields:x=>field('عنوان هزینه','title',x.title||'','text',true)+field('مبلغ (تومان)','amount',x.amount||'','number',true)+selectField('دسته‌بندی','category',['تعمیرات','نظافت','تاسیسات','حقوق و خدمات','سایر'].map(v=>({value:v,label:v})),x.category||'سایر')+dateField('تاریخ هزینه','date',x.date||currentJISO())+`<div class="field full"><label>توضیحات</label><textarea name="note">${esc(x.note||'')}</textarea></div>`,map:f=>({...f,amount:num(f.amount)})},
+ bills:{title:'قبض',arr:'bills',fields:x=>selectField('نوع قبض','kind',['آب','برق','گاز','سایر'].map(v=>({value:v,label:v})),x.kind||'برق')+field('شناسه / دوره قبض','period',x.period||'')+field('مبلغ (تومان)','amount',x.amount||'','number',true)+dateField('تاریخ پرداخت / ثبت','date',x.date||currentJISO())+field('توضیحات','note',x.note||''),map:f=>({...f,amount:num(f.amount)})},
+ allocations:{title:'تقسیم هزینه',arr:'allocations',fields:x=>field('عنوان هزینه','title',x.title||'','text',true)+field('مبلغ کل (تومان)','total',x.total||'','number',true)+selectField('روش تقسیم','method',[{value:'equal',label:'مساوی بین واحدها'},{value:'people',label:'بر اساس تعداد ساکنین'},{value:'manual',label:'مبلغ ثابت برای هر واحد'}],x.method||'equal')+dateField('تاریخ','date',x.date||currentJISO())+`<div class="field full"><label>واحدهای مشمول (در حالت خالی همه واحدها)</label><input name="units" placeholder="مثلاً ۱،۲،۳"></div>`,map:f=>({...f,total:num(f.total)})},
+ reminders:{title:'یادآوری',arr:'reminders',fields:x=>field('عنوان یادآوری','title',x.title||'','text',true)+selectField('واحد (اختیاری)','unitId',[{value:'',label:'عمومی'},...unitOptions()],x.unitId||'')+dateField('تاریخ یادآوری','date',x.date||currentJISO())+`<div class="field full"><label>توضیحات</label><textarea name="note">${esc(x.note||'')}</textarea></div>`,map:f=>f}
+};
+function addRecord(type,id=null){if(type==='allocations'&&db.units.length===0){alert('ابتدا واحدهای ساختمان را ثبت کنید.');return}if(['charges','payments'].includes(type)&&db.units.length===0){alert('ابتدا واحدهای ساختمان را ثبت کنید.');return}let c=configs[type],x=id?db[c.arr].find(a=>a.id===id):{};editing=id;openModal((id?'ویرایش ':'افزودن ')+c.title,formShell(c.fields(x||{}),id?'ذخیره تغییرات':'ثبت اطلاعات'));document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=c.map(readForm());if(type==='allocations'){let chosen=f.units?f.units.split(/[،,]/).map(s=>s.trim()):[];let targets=db.units.filter(u=>!chosen.length||chosen.includes(String(u.no)));if(!targets.length){alert('واحد مشمول پیدا نشد.');return}let total=f.total,weights=targets.map(u=>f.method==='people'?Math.max(1,num(u.people)):1),ws=weights.reduce((a,b)=>a+b,0);targets.forEach((u,i)=>{let amount=f.method==='manual'?total:Math.round(total*weights[i]/ws);db.allocations.push({id:uid(),unitId:u.id,title:f.title,amount,date:f.date,createdAt:Date.now()})});}
+ else{let arr=db[c.arr],record={...f,id:id||uid(),createdAt:id?(x.createdAt||Date.now()):Date.now()};if(id){let i=arr.findIndex(a=>a.id===id);arr[i]=record}else arr.push(record)}
+ saveDB();closeModal();render();};}
+function deleteRecord(type,id){if(!confirm('این مورد حذف شود؟ این کار قابل بازگشت نیست.'))return;let arr=type==='allocations'?db.allocations:db[configs[type].arr];let target=arr.find(x=>x.id===id);if(type==='allocations'&&target){let same=db.allocations.filter(x=>x.title===target.title&&x.date===target.date);if(confirm('تمام سهم‌های مربوط به این تقسیم هزینه حذف شوند؟'))db.allocations=db.allocations.filter(x=>!same.includes(x));else db.allocations=db.allocations.filter(x=>x.id!==id)}else db[configs[type].arr]=arr.filter(x=>x.id!==id);saveDB();render()}
+function actions(type,id){return `<div class="row"><button class="small secondary" onclick="addRecord('${type}','${id}')">ویرایش</button><button class="small danger" onclick="deleteRecord('${type}','${id}')">حذف</button></div>`}
+function searchBox(){return `<input class="search" id="tableSearch" placeholder="جست‌وجو در فهرست…">`}
+function tablePage(type,headers,rows,addLabel){let c=configs[type],arr=db[c.arr];return `<div class="section-head"><h2>${c.title==='واحد'?'فهرست واحدها':`فهرست ${c.title}‌ها`}</h2><div class="toolbar">${searchBox()}<button onclick="addRecord('${type}')">＋ ${addLabel||'افزودن'}</button></div></div><div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}<th>عملیات</th></tr></thead><tbody>${arr.length?arr.map(x=>`<tr class="data-row">${rows(x)}<td>${actions(type,x.id)}</td></tr>`).join(''):`<tr><td colspan="${headers.length+1}" class="empty">اطلاعاتی ثبت نشده است.</td></tr>`}</tbody></table></div>`}
+function unitsPage(){return tablePage('units',['واحد','مالک','ساکن','تعداد ساکنین','تماس'],x=>`<td>${esc(x.no)}</td><td>${esc(x.owner||'—')}</td><td>${esc(x.resident||'—')}</td><td>${faNum(x.people||1)}</td><td>${esc(x.phone||'—')}</td>`,'افزودن واحد')}
+function chargesPage(){return tablePage('charges',['واحد','عنوان','مبلغ','سررسید','وضعیت'],x=>`<td>${unitName(x.unitId)}</td><td>${esc(x.title)}</td><td>${money(x.amount)}</td><td>${jdate(parseJ(x.date))}</td><td><span class="pill ${balanceForUnit(x.unitId)>0?'orange':'green'}">${balanceForUnit(x.unitId)>0?'دارای مانده':'تسویه / بستانکار'}</span></td>`,'ثبت شارژ')}
+function paymentsPage(){return tablePage('payments',['واحد','مبلغ','روش','تاریخ','شرح'],x=>`<td>${unitName(x.unitId)}</td><td>${money(x.amount)}</td><td>${esc(x.method)}</td><td>${jdate(parseJ(x.date))}</td><td>${esc(x.note||'—')}</td>`,'ثبت پرداخت')}
+function expensesPage(){return tablePage('expenses',['عنوان','دسته‌بندی','مبلغ','تاریخ','توضیحات'],x=>`<td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td>${jdate(parseJ(x.date))}</td><td>${esc(x.note||'—')}</td>`,'ثبت هزینه')}
+function billsPage(){return tablePage('bills',['نوع قبض','دوره','مبلغ','تاریخ','توضیحات'],x=>`<td>${esc(x.kind)}</td><td>${esc(x.period||'—')}</td><td>${money(x.amount)}</td><td>${jdate(parseJ(x.date))}</td><td>${esc(x.note||'—')}</td>`,'ثبت قبض')}
+function allocationsPage(){return `<div class="notice">با ثبت تقسیم هزینه، سهم هر واحد به‌صورت ردیف بدهی در حساب همان واحد ذخیره می‌شود. در روش «مبلغ ثابت»، مبلغ واردشده برای هر واحد منظور می‌شود.</div>`+tablePage('allocations',['واحد','عنوان','سهم واحد','تاریخ'],x=>`<td>${unitName(x.unitId)}</td><td>${esc(x.title)}</td><td>${money(x.amount)}</td><td>${jdate(parseJ(x.date))}</td>`,'تقسیم هزینه')}
+function remindersPage(){let now=todayJ(),items=db.reminders.slice().sort((a,b)=>jalaliToJdn(parseJ(a.date).jy,parseJ(a.date).jm,parseJ(a.date).jd)-jalaliToJdn(parseJ(b.date).jy,parseJ(b.date).jm,parseJ(b.date).jd));return `<div class="section-head"><h2>یادآوری‌های ثبت‌شده</h2><button onclick="addRecord('reminders')">＋ افزودن یادآوری</button></div>${items.length?items.map(x=>`<div class="card reminder"><div class="row" style="justify-content:space-between"><b>${esc(x.title)}</b><span class="pill">${jdate(parseJ(x.date))}</span></div><div class="muted" style="margin-top:7px">${x.unitId?unitName(x.unitId):'یادآوری عمومی'} · ${esc(x.note||'')}</div><div class="actions">${actions('reminders',x.id)}</div></div>`).join(''):'<div class="card empty">یادآوری‌ای ثبت نشده است.</div>'}`}
+function reportsPage(){let income=sum(db.payments,'amount'),out=sum(db.expenses,'amount')+sum(db.bills,'amount'),due=allDue();return `<div class="section-head"><h2>خلاصه مالی ساختمان</h2><div class="toolbar"><button class="secondary" onclick="window.print()">چاپ / ذخیره PDF</button></div></div><div class="grid"><div class="card"><div class="stat-label">کل دریافتی</div><div class="stat-value">${money(income)}</div></div><div class="card"><div class="stat-label">کل هزینه و قبوض</div><div class="stat-value">${money(out)}</div></div><div class="card"><div class="stat-label">مانده بدهی واحدها</div><div class="stat-value" style="color:var(--red)">${money(due)}</div></div><div class="card"><div class="stat-label">مانده نقدی تقریبی</div><div class="stat-value">${money(income-out)}</div></div></div><div class="section-head"><h2>ریز حساب واحدها</h2></div><div class="table-wrap"><table><thead><tr><th>واحد</th><th>مالک / ساکن</th><th>شارژ و سهم هزینه</th><th>پرداختی</th><th>مانده</th></tr></thead><tbody>${db.units.map(u=>{let due1=sum(db.charges.filter(x=>x.unitId===u.id),'amount')+sum(db.allocations.filter(x=>x.unitId===u.id),'amount'),paid=sum(db.payments.filter(x=>x.unitId===u.id),'amount'),b=due1-paid;return `<tr><td>${esc(u.no)}</td><td>${esc(residentSummary(u))}</td><td>${money(due1)}</td><td>${money(paid)}</td><td>${money(b)}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">واحدی ثبت نشده است.</td></tr>'}</tbody></table></div><div class="section-head"><h2>جمع‌بندی بر اساس تاریخ ثبت</h2></div><div class="card"><p>پرداخت‌ها: ${faNum(db.payments.length)} مورد</p><p>هزینه‌ها: ${faNum(db.expenses.length)} مورد</p><p>قبوض: ${faNum(db.bills.length)} مورد</p><p>تقسیم هزینه: ${faNum(db.allocations.length)} سهم ثبت‌شده</p></div>`}
+function backupPage(){return `<div class="card"><h3>پشتیبان‌گیری</h3><p class="muted">فایل JSON شامل تمام داده‌ها و تنظیمات است و بهترین گزینه برای بازیابی کامل اطلاعات محسوب می‌شود.</p><div class="toolbar"><button onclick="exportJSON()">دریافت پشتیبان JSON</button><button class="secondary" onclick="exportWord()">خروجی Word</button><button class="secondary" onclick="window.print()">چاپ / ذخیره PDF</button></div><p class="muted" style="font-size:11px">تاریخ تهیه پشتیبان: ${jdate()}</p></div><div class="card" style="margin-top:14px"><h3>بازیابی اطلاعات از JSON</h3><div class="notice">پیش از بازیابی، یک نسخه پشتیبان از اطلاعات فعلی تهیه کنید. بازیابی، داده‌های فعلی را با محتوای فایل جایگزین می‌کند؛ ابتدا اعتبار فایل بررسی می‌شود و تا پیش از تأیید، تغییری انجام نمی‌شود.</div><div class="field" style="margin-top:14px"><label>انتخاب فایل پشتیبان</label><input type="file" id="restoreFile" accept=".json,application/json"></div><div class="actions"><button onclick="restoreJSON()">بررسی و بازیابی</button></div></div>`}
+function settingsPage(){return `<div class="card"><h3>مشخصات ساختمان</h3><form id="settingsForm"><div class="form-grid">${field('نام ساختمان','name',db.building.name||'ساختمان من','text',true)}${field('شارژ پیش‌فرض ماهانه (تومان)','chargeDefault',db.building.chargeDefault||0,'number')}</div><div class="actions"><button>ذخیره تنظیمات</button></div></form></div><div class="card" style="margin-top:14px"><h3>درباره تاریخ شمسی</h3><p class="muted">تمام ورودی‌های تاریخ با انتخابگر شمسی داخلی برنامه انجام می‌شوند و تاریخ‌ها به شکل سال/ماه/روز شمسی در داده‌ها ذخیره می‌شوند. در فهرست‌ها و گزارش‌ها، نمایش تاریخ به قالب «۵ آذر ماه ۱۴۰۶» است.</p></div><div class="card" style="margin-top:14px"><h3>مدیریت داده‌ها</h3><button class="danger" onclick="clearAll()">حذف تمام اطلاعات برنامه</button></div>`}
+function bindSearch(){let s=document.getElementById('tableSearch');if(s)s.addEventListener('input',()=>{let q=s.value.toLowerCase();document.querySelectorAll('.data-row').forEach(r=>r.classList.toggle('hidden',!r.innerText.toLowerCase().includes(q)))})}
+function download(name,blob){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportJSON(){let data={...db,backupDate:currentJISO(),app:'BuildingManagerOffline'};download('building-backup-'+dateISO(todayJ())+'.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}))}
+function exportWord(){let body=document.getElementById('content').innerHTML;let doc=`<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;direction:rtl">${body}
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body></html>`;download('building-report-'+dateISO(todayJ())+'.doc',new Blob(['\ufeff',doc],{type:'application/msword'}))}
+async function restoreJSON(){let file=document.getElementById('restoreFile').files[0];if(!file){alert('ابتدا فایل JSON را انتخاب کنید.');return}try{let text=await file.text(),data=JSON.parse(text);let keys=['units','charges','payments','expenses','bills','allocations','reminders'];if(!data||!keys.every(k=>Array.isArray(data[k]))||!data.building)throw new Error('ساختار فایل پشتیبان معتبر نیست.');if(!confirm('اطلاعات فعلی با داده‌های فایل جایگزین شود؟ پیشنهاد می‌شود ابتدا پشتیبان فعلی را دانلود کنید.'))return;let restored={...blankDB(),...data};delete restored.backupDate;delete restored.app;db=restored;saveDB();alert('بازیابی با موفقیت انجام شد.');showPage('dashboard')}catch(e){alert('بازیابی انجام نشد: '+e.message)}}
+function clearAll(){if(!confirm('تمام اطلاعات ذخیره‌شده برای همیشه حذف شود؟'))return;if(!confirm('برای تأیید نهایی، حذف همه اطلاعات را تأیید کنید.'))return;db=blankDB();saveDB();render()}
+document.getElementById('content').addEventListener('submit',e=>{if(e.target.id==='settingsForm'){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));db.building={...db.building,name:f.name,chargeDefault:num(f.chargeDefault)};saveDB();alert('تنظیمات ذخیره شد.')}});
+/* Seed only an empty installation with no personal sample data. */
+render();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
